@@ -16,6 +16,7 @@ model Customer {
   createdAt DateTime         @default(now()) @map("created_at")
   updatedAt DateTime         @updatedAt @map("updated_at")
 
+  @@index([createdAt])
   @@map("customers")
 }
 
@@ -33,6 +34,7 @@ model CustomerBranch {
   deliveryNoteInvoices Invoice[] @relation("DeliveryNoteBranch")
   invoiceInvoices      Invoice[] @relation("InvoiceBranch")
 
+  @@index([customerId, createdAt])
   @@map("customer_branches")
 }
 
@@ -48,6 +50,11 @@ model Item {
   createdAt         DateTime               @default(now()) @map("created_at")
   updatedAt         DateTime               @updatedAt @map("updated_at")
 
+  @@index([name])
+  @@index([sellPrice])
+  @@index([buyPrice])
+  @@index([stockQuantity])
+  @@index([createdAt])
   @@map("items")
 }
 
@@ -75,6 +82,9 @@ model Invoice {
   createdAt            DateTime               @default(now()) @map("created_at")
   updatedAt            DateTime               @updatedAt @map("updated_at")
 
+  @@index([customerId])
+  @@index([date])
+  @@index([createdAt])
   @@map("invoices")
 }
 
@@ -90,6 +100,7 @@ model InvoiceDetail {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
+  @@index([itemId])
   @@id([invoiceId, itemId])
   @@map("invoice_details")
 }
@@ -112,5 +123,8 @@ model ItemStockTransaction {
   createdAt DateTime        @default(now()) @map("created_at")
   updatedAt DateTime        @updatedAt @map("updated_at")
 
+  @@index([itemId, type, createdAt])
+  @@index([itemId, createdAt])
+  @@index([invoiceId, itemId])
   @@map("item_stock_transactions")
 }
